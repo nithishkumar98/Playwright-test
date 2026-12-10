@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Playwright reports</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172033;
+        background: #f4f6fa;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      main { width: min(1100px, calc(100% - 40px)); margin: 48px auto; }
+      .eyebrow { margin: 0 0 8px; color: #55627a; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); letter-spacing: -.04em; }
+      .subtitle { margin: 10px 0 28px; color: #66728a; line-height: 1.6; }
+      .panel { overflow: hidden; border: 1px solid #e0e5ee; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgb(24 39 75 / 4%); }
+      .panel-heading { padding: 20px 24px; border-bottom: 1px solid #e8ebf1; }
+      h2 { margin: 0; font-size: 18px; }
+      .report-list { display: grid; }
+      .report { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 22px 24px; border-bottom: 1px solid #edf0f5; }
+      .report:last-child { border-bottom: 0; }
+      .report h3 { margin: 0; font-size: 16px; line-height: 1.5; }
+      .meta { margin: 6px 0 0; color: #66728a; font-size: 13px; line-height: 1.5; }
+      .status { display: inline-block; margin-right: 7px; padding: 4px 8px; border-radius: 999px; background: #fff0ee; color: #a5322d; font-size: 11px; font-weight: 750; letter-spacing: .04em; vertical-align: 1px; }
+      .open { display: inline-block; padding: 10px 14px; border: 1px solid #c9d5e8; border-radius: 9px; color: #1c4e91; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .open:hover, .open:focus-visible { border-color: #1c4e91; background: #f4f8ff; outline: none; }
+      .notice { margin-top: 20px; padding: 16px 18px; border: 1px solid #dce5f5; border-radius: 12px; background: #f8faff; color: #526078; font-size: 13px; line-height: 1.6; }
+      footer { margin-top: 20px; color: #768198; font-size: 12px; }
+      @media (max-width: 640px) {
+        main { width: min(100% - 24px, 1100px); margin: 28px auto; }
+        .report { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
+        .open { justify-self: start; }
+        .panel-heading { padding: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Automated test runs</p>
+      <h1>Playwright reports</h1>
+      <p class="subtitle">Select a run to open its Playwright HTML report and trace viewer, served together from this site.</p>
+
+      <section class="panel" aria-labelledby="reports-title">
+        <div class="panel-heading">
+          <h2 id="reports-title">Available reports</h2>
+        </div>
+        <div class="report-list">
+          <article class="report">
+            <div>
+              <h3><span class="status">FAILURE DETAIL</span>Live E2E report · supplied sample</h3>
+              <p class="meta">Export date: 9 Dec 2026 · HTML report and trace viewer included.</p>
+            </div>
+            <a class="open" href="reports/2026-12-09-live-e2e/index.html">Open Playwright report <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </section>
+
+      <aside class="notice">
+        This sample index has one report because the supplied ZIP contains one report export. Add each later run as a
+        separate report directory and link it here. The report’s trace viewer and trace data are included under the same
+        site path, so opening a trace does not require a separate viewer service. Review report contents and site visibility
+        before publishing: full Playwright reports can include test data, URLs, source excerpts, screenshots, and traces.
+      </aside>
+      <footer>Static HTML · report links are relative, so this directory can be the GitHub Pages site root.</footer>
+    </main>
+  </body>
+</html>
